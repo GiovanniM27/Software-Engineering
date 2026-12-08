@@ -12,15 +12,16 @@ import java.util.concurrent.Future;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import NetworkAPIInterface;
-import ProcessAPIInterface;
-import ProcessAPIImpl;
-import ConceptualAPIInterface;
-import ConceptualAPIImpl;
-import NetworkAPIImpl;
-import FileInputSource;
-import FileOutputSource;
-import Delimiters;
+import apis.NetworkAPIInterface;
+import apis.ProcessAPIInterface;
+import apis.ProcessAPIImpl;
+import apis.ConceptualAPIInterface;
+import apis.ConceptualAPIImpl;
+import apis.NetworkAPIImpl;
+import apis.FileInputSource;
+import apis.FileOutputSource;
+import apis.Delimiters;
+
 
 public class TestMultiUser {
 	
