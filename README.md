@@ -8,3 +8,19 @@ For example, inputting the number "6" would result in the code outputting the nu
 ## System Architecture Diagram
 
 ![System Diagram](SystemDiagram.png)
+
+
+
+
+
+
+
+Multithreading Design
+
+The multithreaded NetworkAPI implementation uses a fixed thread pool
+with a maximum of 4 worker threads.
+
+A fixed-size pool was chosen to prevent unbounded thread creation and
+to provide predictable resource usage. Four threads are sufficient to
+demonstrate concurrency while avoiding unnecessary overhead for the
+small computations performed by this application.
