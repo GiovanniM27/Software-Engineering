@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package networkapi;
+
+service NetworkApiService {
+  rpc RunJob(JobRequest) returns (JobResponse);
+}
+
+message JobRequest {
+  string inputFile = 1;
+  string outputFile = 2;
+  string delimiter = 3;
+}
+
+message JobResponse {
+  bool success = 1;
+  string message = 2;
+}
