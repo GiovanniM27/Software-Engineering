@@ -8,6 +8,7 @@ import apis.FileOutputSource;
 import apis.NetworkAPIMultiThreadedImpl;
 import apis.ProcessAPIImpl;
 import apis.ProcessAPIInterface;
+import datastore.RemoteProcessAPI;
 
 public class NetworkApiServiceImpl {
 
@@ -17,7 +18,7 @@ public class NetworkApiServiceImpl {
         try {
 
             ProcessAPIInterface processApi =
-                    new ProcessAPIImpl();
+                    new RemoteProcessAPI();
 
             ConceptualAPIInterface conceptualApi =
                     new ConceptualAPIImpl(
