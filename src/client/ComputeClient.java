@@ -2,39 +2,43 @@ package client;
 
 import java.util.Scanner;
 
+import networkapi.JobRequest;
+import networkapi.JobResponse;
+import networkapi.NetworkApiServiceImpl;
+
 public class ComputeClient {
 
     public static void main(String[] args) {
 
-        Scanner scanner =
-                new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println(
-                "Enter input file:");
+        System.out.println("Enter input file:");
 
         String inputFile =
                 scanner.nextLine();
 
-        System.out.println(
-                "Enter output file:");
+        System.out.println("Enter output file:");
 
         String outputFile =
                 scanner.nextLine();
 
-        System.out.println(
-                "Enter delimiter:");
+        System.out.println("Enter delimiter:");
 
         String delimiter =
                 scanner.nextLine();
 
-        System.out.println(
-                "Input File: " + inputFile);
+        NetworkApiServiceImpl service =
+                new NetworkApiServiceImpl();
+
+        JobResponse response =
+                service.runJob(
+                        new JobRequest(
+                                inputFile,
+                                outputFile,
+                                delimiter));
 
         System.out.println(
-                "Output File: " + outputFile);
-
-        System.out.println(
-                "Delimiter: " + delimiter);
+                response.getMessage());
 
         scanner.close();
     }
